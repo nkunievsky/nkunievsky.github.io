@@ -915,7 +915,7 @@ nav[data-toggle=toc] .nav-link.active:hover {
 
 /* Research page: remove extra gap between paper titles and expandable abstracts */
 .post article li > p {
-  margin-bottom: 0.15rem;
+  margin-bottom: 0;
 }
 
 .post article li > details {
