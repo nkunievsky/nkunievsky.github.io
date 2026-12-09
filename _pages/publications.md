@@ -159,3 +159,13 @@ nav_order: 3
   <summary>Abstract</summary>
   <p>McFadden and Train (2000, Theorem 1) show that a mixed multinomial logit can uniformly approximate the choice probabilities of a random utility model under mild regularity conditions. However, uniform convergence of choice probabilities alone does not imply convergence of their derivatives or price elasticities. This note shows that a single mixed multinomial logit—with compactly supported, price-independent random coefficients and polynomial systematic utilities in each product's own price—can simultaneously and uniformly approximate both the choice probabilities and all own- and cross-price elasticities of a random utility model on any compact price region where the choice probabilities are continuously differentiable and strictly positive.</p>
   </details>
+
+
+##### Reports
+
+- The Rebundling of Freelance Work in the AI Age (2026) with Caroline Chin, Shagun Kala, Teng Liu, Alex Martin Richmond, and Carl Shan [arXiv](https://arxiv.org/abs/2611.14708) [OpenAI Blog](https://openai.com/index/ai-effect-on-freelance-work/)
+
+  <details>
+  <summary>Abstract</summary>
+  <p>This paper examines how freelance work is changing in the AI era. We compare the activities people undertake in ChatGPT with the work clients request on Upwork, an online freelance platform, and examine how clients combine tasks into projects. We find that activities more prevalent in ChatGPT tend to lose marketplace share on Upwork, while those less prevalent tend to gain share. Within AI-related work, demand is becoming more diverse, and job postings combine tasks that were rarely requested together before the generative AI era. AI-related postings also have substantially larger project budgets and involve more hours of work, while differences in hourly rates are small. Together, these findings suggest that AI is reshaping not only which tasks clients outsource, but also how they combine tasks into larger, higher-value projects.</p>
+  </details>
