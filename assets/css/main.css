@@ -913,6 +913,20 @@ nav[data-toggle=toc] .nav-link.active:hover {
   color: var(--global-danger-block-title);
 }
 
+/* Research page: remove extra gap between paper titles and expandable abstracts */
+.post article li > p {
+  margin-bottom: 0.15rem;
+}
+
+.post article li > details {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+.post article li > details > p {
+  margin-top: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
 /*******************************************************************************
  * Style overrides for distill blog posts.
  ******************************************************************************/
