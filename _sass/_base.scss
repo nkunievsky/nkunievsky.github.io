@@ -996,3 +996,18 @@ nav[data-toggle="toc"] {
     }
   }
 }
+
+/* Research page: remove extra gap between paper titles and expandable abstracts */
+.post article li > p {
+  margin-bottom: 0.15rem;
+}
+
+.post article li > details {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+
+  > p {
+    margin-top: 0.35rem;
+    margin-bottom: 0.25rem;
+  }
+}

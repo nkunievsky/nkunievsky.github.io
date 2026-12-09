@@ -149,3 +149,13 @@ nav_order: 3
   <summary>Abstract</summary>
   <p>A large literature has used patent data to measure knowledge spillovers across inventions but few papers have explicitly measured the impact of the collaboration networks formed by inventors on the quality of invention. This paper develops a method to measure the impact of collaboration networks of inventors on invention quality. We apply this methodology to the information and communication technology (ICT) and information security sectors in Israel and find that the quality of Israeli inventions are systematically linked to the structure of the collaborative network in these sectors.</p>
   </details>
+
+
+##### Notes
+
+- A Note on Approximating Demand Elasticities with Mixed Logit (2026) [PDF]({{ '/assets/pdf/mixed_logit_elasticities.pdf' | prepend: site.baseurl | prepend: site.url }})
+
+  <details>
+  <summary>Abstract</summary>
+  <p>McFadden and Train (2000, Theorem 1) show that a mixed multinomial logit can uniformly approximate the choice probabilities of a random utility model under mild regularity conditions. However, uniform convergence of choice probabilities alone does not imply convergence of their derivatives or price elasticities. This note shows that a single mixed multinomial logit—with compactly supported, price-independent random coefficients and polynomial systematic utilities in each product's own price—can simultaneously and uniformly approximate both the choice probabilities and all own- and cross-price elasticities of a random utility model on any compact price region where the choice probabilities are continuously differentiable and strictly positive.</p>
+  </details>
