@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="912" viewBox="0 0 152 912">
+  <defs>
+    <filter id="rub" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".085 .20" numOctaves="4" seed="16" type="fractalNoise" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="14" xChannelSelector="R" yChannelSelector="G" result="scuff"/>
+      <feColorMatrix in="rough" values="0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .08  0 0 2.1 0 -.98"/>
+      <feComposite in2="scuff" operator="in"/>
+    </filter>
+    <radialGradient id="smudge">
+      <stop stop-color="#573e1f"/>
+      <stop offset="1" stop-color="#573e1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#rub)" opacity=".65">
+    <path d="M0 9L7 81 3 142 14 239 2 306 7 355 3 520 16 621 10 652 4 758 9 831 0 896Z"/>
+    <g fill="url(#smudge)">
+      <ellipse cx="4" cy="117" rx="67" ry="92"/>
+      <ellipse cx="44" cy="137" rx="49" ry="19"/>
+      <ellipse cx="13" cy="433" rx="30" ry="91"/>
+      <ellipse cx="10" cy="652" rx="82" ry="58"/>
+      <ellipse cx="51" cy="607" rx="29" ry="20"/>
+      <ellipse cx="3" cy="853" rx="35" ry="34"/>
+    </g>
+    <path fill="none" stroke="black" stroke-width="1.4" d="M0 202l101 2M12 198h29M0 659l56-7M0 863l44-42M13 180l5-106M15 472l-2 105"/>
+  </g>
+</svg>
