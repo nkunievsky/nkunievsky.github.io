@@ -25,7 +25,14 @@
   src: url('fonts/caveat-400.woff2') format('woff2');
   font-display: swap;
 }
+@font-face {
+  font-family: 'Reenie Beanie';
+  src: url('fonts/reenie-beanie-400.woff2') format('woff2');
+  size-adjust: 109%;
+  font-display: swap;
+}
 :root {
+  --hand: 'Reenie Beanie', 'Caveat', cursive;
   --paper: #fff4e5;
   --ink: #100f0e;
   --subtle: #67615a;
@@ -135,6 +142,18 @@ main { padding-top: var(--space) }
 }
 .coat-ink { color: var(--paper); stroke: currentColor }
 .portrait-marks { opacity: .83 }
+.cover:has(#face-doodle[href="#expectation"]) { transform: translateX(6%) }
+.cover:has(#face-doodle[href="#average"]) {
+  transform-origin: top center;
+  transform: translateX(6%) scale(.84);
+}
+/* Match the counterfactual outline's scale and baseline in the 1000 × 1170 viewBox. */
+.cover:has(#face-doodle[href="#potential"]) img {
+  transform-origin: top left;
+  transform: translate(-12.8%, 17.95%) scale(.62);
+}
+#face-doodle:is([href="#expectation"], [href="#average"], [href="#potential"]) + .portrait-marks { display: none }
+.hand-label { font-family: var(--hand); fill: currentColor; stroke: none }
 .fine { stroke-width: 3.2; opacity: .82 }
 @media (max-width: 760px) {
   .portrait-ink { stroke-width: 5.3 }
@@ -152,7 +171,7 @@ button { color: inherit; border: none; background: transparent; padding: 0; font
 h1 { font: 600 clamp(32px, 2.6vw, 36px)/1.35 var(--cond) }
 .pencil {
   color: #584e43;
-  font: 400 21px/1.08 'Caveat', cursive;
+  font: 400 21px/1.08 var(--hand);
   text-wrap: balance;
   position: relative;
   transform: rotate(-2deg);
