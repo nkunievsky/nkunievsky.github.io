@@ -8,7 +8,7 @@ middle_name:
 last_name: Kunievsky
 email: nadavkunievsky@uchicago.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Researcher at the Knowledge Lab, University of Chicago, and Senior Data Scientist at Upwork.
+  Researcher at the Knowledge Lab, University of Chicago.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
