@@ -1,11 +1,14 @@
 const params = new URLSearchParams(location.search);
 
 // Deal each drawing once per shuffle. Keep the next one ready across reloads.
-const doodles = ['gaussian', 'regression', 'histogram', 'boxplot', 'logistic', 'outlier'];
+const doodles = ['gaussian', 'regression', 'histogram', 'boxplot', 'logistic', 'outlier', 'expectation', 'average', 'potential'];
 const face = document.getElementById('face-doodle');
+const portrait = document.querySelector('.cover img');
+const defaultAlt = portrait.alt;
+const deckKey = 'doodles-' + doodles.length;
 let deck = [];
 try {
-  deck = (sessionStorage.getItem('doodles') || '').split(',').filter(name => doodles.includes(name));
+  deck = (sessionStorage.getItem(deckKey) || '').split(',').filter(name => doodles.includes(name));
 } catch { /* The portrait also works when storage is disabled. */ }
 
 function shuffle(items, previous) {
@@ -22,8 +25,11 @@ function changeDoodle() {
   if (!deck.length) deck = shuffle(doodles);
   const current = deck.shift();
   face.setAttribute('href', '#' + current);
+  portrait.alt = current === 'potential'
+    ? 'Nadav 1 beside a dashed outline of his counterfactual self, Nadav 0. What is Y subscript Nadav, 1 minus Y subscript Nadav, 0?'
+    : defaultAlt;
   if (!deck.length) deck = shuffle(doodles, current);
-  try { sessionStorage.setItem('doodles', deck.join(',')); } catch { /* Keep the in-memory deck. */ }
+  try { sessionStorage.setItem(deckKey, deck.join(',')); } catch { /* Keep the in-memory deck. */ }
 }
 // A shared sketch link sets the opening drawing. Reloads still shuffle.
 const first = params.get('doodle');
