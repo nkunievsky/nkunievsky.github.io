@@ -158,7 +158,7 @@
     const email = document.querySelector('.contact a');
     if (random() < .55) circle(layer, email, true);
     else underline(layer, email);
-    mark(pick('.bio p:first-child', '.bio p:last-child'), bracket);
+    mark(pick('.bio p:first-of-type', '.bio p:last-of-type'), bracket);
     mark('.random-research h2', heading);
     mark('.index-link', pick(rays, underline, flourish));
   }

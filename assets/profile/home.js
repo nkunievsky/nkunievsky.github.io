@@ -38,11 +38,11 @@ document.querySelector('.cover .doodle').addEventListener('click', changeDoodle)
 
 // Keep the last bend near the type even when adjacent notes push apart.
 function drawArrow(note, width, dy = 0) {
-  let arrow = note.querySelector('svg');
+  let arrow = note.querySelector('.note-arrow');
   if (!arrow) {
     note.insertAdjacentHTML('afterbegin',
       '<svg class="note-arrow" aria-hidden="true"><path/><path/></svg>');
-    arrow = note.querySelector('svg');
+    arrow = note.querySelector('.note-arrow');
     arrow.dataset.bend = .8 + Math.random() * .45;
   }
   const bend = Math.min(15, width * .28) * arrow.dataset.bend;
@@ -72,9 +72,26 @@ document.querySelector('.closing-note').textContent =
 // existing links remain usable if the index is unavailable.
 async function loadPapers() {
   const links = document.querySelectorAll('#paper-list a');
+  // Deal distinct pen marks to the titles, then reuse them on the notes.
+  const strokes = [
+    'M11 3 Q14 13 12 21 M4 13 L21 10 M5 6 L19 19 M6 20 Q12 12 18 5',
+    'M16 5 C5 -1 -2 17 9 20 C21 23 25 5 13 4 L10 5',
+    'M4 17 Q9 9 13 3 L21 19 Q12 18 3 20 L6 15',
+    'M5 7 Q11 6 19 4 L20 18 L5 20 L4 5 L9 5',
+    'M3 14 Q7 6 12 12 T21 10 M4 18 Q9 12 12 17 T21 15',
+    'M4 17 L9 6 M9 19 Q11 13 15 5 M14 19 L20 8',
+    'M3 11 Q8 7 12 3 Q15 9 21 12 L11 21 L3 11 L7 9',
+    'M4 5 L19 19 M5 20 Q13 9 19 5 M6 6 L11 12',
+    'M3 13 L20 11 M12 5 Q12 10 11 19'
+  ];
+  function markTitles() {
+    const marks = shuffle(strokes);
+    links.forEach((link, i) => link.querySelector('path').setAttribute('d', marks[i]));
+  }
   const notes = document.getElementById('paper-notes');
   const button = document.getElementById('shuffle-papers');
   const index = document.querySelector('.index-link').href;
+  markTitles();
   let html;
   try {
     const response = await fetch(index);
@@ -96,6 +113,7 @@ async function loadPapers() {
   function drawPapers() {
     const order = shuffle(papers).slice(0, links.length);
     const annotated = shuffle(order.filter(paper => paper.note)).slice(0, 2);
+    markTitles();
     notes.replaceChildren();
     links.forEach((link, i) => {
       const paper = order[i];
@@ -108,7 +126,7 @@ async function loadPapers() {
         note.className = 'paper-note';
         const text = document.createElement('span');
         text.className = 'pencil';
-        text.textContent = link.firstElementChild.textContent + '. ' + paper.note;
+        text.append(link.firstElementChild.cloneNode(true), ' ', paper.note);
         note.append(text);
         notes.append(note);
         link.setAttribute('aria-describedby', note.id);

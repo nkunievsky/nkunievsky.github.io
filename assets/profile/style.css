@@ -26,7 +26,7 @@
   font-display: swap;
 }
 :root {
-  --paper: #fff3e3;
+  --paper: #fff4e5;
   --ink: #100f0e;
   --subtle: #67615a;
   --mono: 'Overpass Mono', monospace;
@@ -36,7 +36,50 @@
   scroll-padding-top: 5rem;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.44 var(--mono) }
+/* Put the fold between columns, or close to the binding on a phone. */
+body {
+  --fold: calc(50% - min(3.8vw, 55px));
+  --sheet:
+    url('paper.svg') repeat,
+    linear-gradient(90deg, #77471124, #ad79370c 1.8%, transparent 7%, transparent 94%, #8c642310 99%, #6c421d21),
+    linear-gradient(90deg, transparent calc(var(--fold) - 36px),
+      #8f632306 calc(var(--fold) - 3px), #6741160d var(--fold),
+      #fffdf650 calc(var(--fold) + 2px), transparent calc(var(--fold) + 11px)),
+    radial-gradient(ellipse 33% 320px at 0 0, #a4763621, transparent),
+    radial-gradient(ellipse 52% 210px at 100% 0, #bf8d5417, transparent),
+    var(--paper);
+  display: flow-root;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 54% 100px at 12% 100%, #81522114, transparent),
+    linear-gradient(0deg, #77542c30, transparent 18px),
+    var(--sheet);
+  color: var(--ink);
+  font: 16px/1.44 var(--mono);
+}
+body:has(.research) { --fold: calc(50% - min(15.75vw, 227px)) }
+body::before, body::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 152px;
+  max-width: 50%;
+  background: url('wear.svg') left top repeat-y;
+  mask-image: linear-gradient(transparent 54px, black 124px);
+  opacity: .48;
+  z-index: -1;
+  pointer-events: none;
+}
+body::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+  background-position-y: -348px;
+}
+@media (max-width: 760px) {
+  body::before, body::after { background-size: 76px 456px; opacity: .36 }
+}
 h1, h2, h3, p, ol, figure, dd, dl { margin: 0 }
 h1, h2, h3 { font: inherit }
 a { color: inherit; text-decoration: none }
@@ -46,7 +89,7 @@ a:hover, button:hover, summary:hover, nav [aria-current] { text-decoration-line:
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
 ::selection { background: #262320; color: var(--paper) }
 .wrap { width: min(87.5%, 1260px); margin-inline: auto }
-.mast { background: var(--paper); position: sticky; top: 0; z-index: 3 }
+.mast { background: var(--sheet); position: sticky; top: 0; z-index: 3 }
 .mast .wrap, nav, .profiles, .profiles a, footer { display: flex; align-items: center }
 .mast .wrap, footer { justify-content: space-between }
 .mast .wrap { padding-block: 14px }
@@ -91,6 +134,7 @@ main { padding-top: var(--space) }
   opacity: .79;
 }
 .coat-ink { color: var(--paper); stroke: currentColor }
+.portrait-marks { opacity: .83 }
 .fine { stroke-width: 3.2; opacity: .82 }
 @media (max-width: 760px) {
   .portrait-ink { stroke-width: 5.3 }
@@ -153,6 +197,19 @@ h1 { font: 600 clamp(32px, 2.6vw, 36px)/1.35 var(--cond) }
 .profiles svg { width: 18px; height: 18px; fill: currentColor }
 .bio { color: var(--subtle) }
 .bio p + p { margin-top: 1em }
+.notebook-sketch {
+  display: block;
+  width: 94%;
+  max-width: 450px;
+  margin: calc(var(--space) * .58) auto 20px;
+  fill: none;
+  stroke: #584e43;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .82;
+  transform: rotate(-1.5deg);
+}
 .random-research { position: relative }
 .random-research header { display: flex; align-items: baseline; justify-content: space-between }
 #shuffle-papers { color: var(--subtle); font: 15px/1.4 var(--sans); padding: 6px 0; margin: -6px 0 }
@@ -160,6 +217,16 @@ h1 { font: 600 clamp(32px, 2.6vw, 36px)/1.35 var(--cond) }
 .random-research ol, .papers { list-style: none; padding: 0 }
 .random-research ol { margin: 1em 0 1.4em }
 .random-research li a { display: grid; grid-template-columns: 2.35em 1fr; padding: 5px 0 }
+.paper-mark {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: #584e43;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paper-note .paper-mark { width: .88em; height: .88em; vertical-align: -.09em }
 #paper-notes:not(:empty) { margin-top: 2em; display: grid; gap: 16px }
 .paper-note .pencil { display: block; transform: rotate(-1.5deg) }
 .paper-note:nth-child(even) .pencil { transform: rotate(1.5deg) }
@@ -205,6 +272,7 @@ details p { margin-top: 1em; overflow-wrap: anywhere }
   .profiles a { padding-inline: 13px }
 }
 @media (max-width: 1150px) {
+  body:has(.research) { --fold: 29.75% }
   .wrap { width: 92% }
   .grid { grid-template-columns: 41% 52% }
   .research { grid-template-columns: 26% 70% }
@@ -223,6 +291,7 @@ details p { margin-top: 1em; overflow-wrap: anywhere }
   .profiles svg { width: 15px }
 }
 @media (max-width: 760px) {
+  body, body:has(.research) { --fold: 2.4vw }
   .cover.scarf { width: min(74%, 230px) }
   body { font-size: 15px }
   .wrap { width: min(90%, 540px) }
